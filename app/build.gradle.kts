@@ -12,7 +12,7 @@ layout.buildDirectory.set(file("${System.getProperty("java.io.tmpdir")}/StoKaret
 
 android {
     namespace = "cz.stokaret.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "cz.stokaret.app"
