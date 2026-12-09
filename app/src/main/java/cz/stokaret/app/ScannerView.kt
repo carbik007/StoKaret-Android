@@ -1,3 +1,5 @@
+@file:androidx.annotation.OptIn(androidx.camera.core.ExperimentalGetImage::class)
+
 package cz.stokaret.app
 
 import android.Manifest
