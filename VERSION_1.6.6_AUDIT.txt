@@ -1,0 +1,5 @@
+StoKaret 1.6.6
+- Added voluntary PayPal Donate section under Settings > About.
+- Donation opens hosted PayPal button JNVXC647V7PP8 in the browser.
+- Added explanatory donation text and translations for EN/SK/PL/DE/FR/ES.
+- versionCode 51, versionName 1.6.6.

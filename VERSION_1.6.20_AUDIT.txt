@@ -1,0 +1,5 @@
+StoKaret 1.6.20 (versionCode 65)
+- Corrected About screen version text
+- Anchored protected document dialog to top-left of physical display with explicit screen dimensions to address landscape horizontal displacement
+- Preserved security flag, camera, cropping, zoom, sharing and both document sides
+- Full Android build and device behavior not verified in this environment

@@ -1,0 +1,3 @@
+# StoKaret – GitHub
+
+Vytvořte veřejný repozitář StoKaret-Android na účtu carbik007. V Android Studiu nahrajte obsah projektu včetně skryté složky .github. V Settings > Code security zapněte Dependency graph, Dependabot alerts a Dependabot security updates. CI, CodeQL a týdenní Dependabot jsou nakonfigurovány, ale nebyly spuštěny. Projekt zachovává původní Gradle 9.6.0, AGP 9.4.0 a JDK 25; dostupnost a kompatibilitu musí potvrdit první CI běh. Wrapper JAR v původním ZIP chybí, CI proto používá instalaci Gradle. Nevkládejte podpisové klíče, hesla ani uživatelská data. Před veřejným zveřejněním ověřte práva k logům a zdrojům. Podepsané APK publikujte ručně v Releases po ověření sestavení; podpisový klíč zachovejte.

@@ -1,0 +1,10 @@
+StoKaret 1.6.8 (versionCode 53)
+- Third tab Personal replaces Backup.
+- Backup moved to Settings accordion immediately before About.
+- Mandatory device authentication (strong biometrics or device credential) to open Personal.
+- Encrypted document metadata and photographs (AES-256-GCM key in Android Keystore).
+- Front/back photographs, document categories, name, notes, expiration field, multiple entries.
+- Screenshots disabled in Personal; personal records are excluded from loyalty-card backup.
+- Android automatic cloud backup disabled to avoid unencrypted private-document transfer.
+- Gradle Java 25 compatibility configuration inherited from 1.6.7 ResourceFix.
+NOTE: Android Gradle build was not available in this environment. Test on a real device.

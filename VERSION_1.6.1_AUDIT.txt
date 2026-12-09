@@ -1,0 +1,12 @@
+StoKaret 1.6.1
+versionCode: 46
+
+Změny:
+- Detail karty: přidána samostatná fotografie zadní strany vedle přední fotografie.
+- Obě fotografie mají malý náhled, otevření celé fotografie klepnutím, nové vyfocení a odebrání.
+- Fotografie detailu nemění vzhled karty v hlavním přehledu.
+- Záloha a sdílený .stokaretcard obsahují nově i zadní fotografii detailu.
+- Zpětná vazba: předmět "StoKaret aplikace" je vložen přímo do mailto URI pro lepší kompatibilitu poštovních aplikací.
+- Přidány šablony: CineStar, Marks & Spencer, Albi, Subway, Moje lékárna, KIKA, Nike, A3 Sport.
+- Aktualizováno logo Möbelix dodaným souborem uživatele.
+- Všechna nová loga používají přímo soubory dodané uživatelem.

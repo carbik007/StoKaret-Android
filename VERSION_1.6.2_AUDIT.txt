@@ -1,0 +1,9 @@
+StoKaret 1.6.2
+- Detail card reorganized into three accordion sections: Edit card, Card photos, Delete card.
+- Card photo viewer supports pinch zoom and panning up to 6x.
+- Automatic maximum brightness moved from detail info panel to Settings and can be enabled/disabled; default remains enabled for compatibility.
+- Settings redesigned as accordion groups: Language, Appearance, Cards & display, Sharing, Feedback, About.
+- Marks & Spencer logo border removed and visual size increased about 30%.
+- Albi logo visual size increased about 30%.
+- A3 Sport logo visual size increased about 50%; card background changed to black.
+- versionCode 47 / versionName 1.6.2.

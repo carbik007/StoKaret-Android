@@ -1,0 +1,4 @@
+Počet PNG assetů: 59
+Exact user supplied: 8
+Disabled broken legacy logos: 21
+Version: 1.4.8 (22)

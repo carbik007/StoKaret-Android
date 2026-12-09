@@ -1,0 +1,8 @@
+StoKaret 1.6.7 / versionCode 52 - Java 25 build compatibility fix
+
+- Gradle 8.9 -> 9.6.0
+- Android Gradle Plugin 8.7.3 -> 9.4.0
+- Kotlin / Compose plugin 2.0.21 -> 2.2.10
+- Preserved legacy Kotlin/DSL behavior during AGP 9 migration using android.builtInKotlin=false and android.newDsl=false.
+- App bytecode target remains Java 17; Java 25 is supported as the JVM used to run Gradle.
+- Application functionality and versionCode/versionName unchanged.

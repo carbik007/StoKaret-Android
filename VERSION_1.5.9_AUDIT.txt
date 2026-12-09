@@ -1,0 +1,8 @@
+StoKaret 1.5.9 AUDIT
+versionName=1.5.9
+versionCode=44
+Sharing: StoKaret card file + PNG image
+Owner name stored in app preferences
+FileProvider cache paths added for shared cards/images
+Incoming StoKaret MIME share handled by MainActivity
+Offline build design preserved; no Gradle network tasks added.

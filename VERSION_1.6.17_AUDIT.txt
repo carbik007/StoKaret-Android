@@ -1,0 +1,3 @@
+StoKaret 1.6.17 / versionCode 62
+Viewer toolbar above photo via zIndex; clipped zoomable image to photo bounds; compact front/back buttons for landscape.
+Full Android Gradle build not verified.

@@ -1,0 +1,2 @@
+1.6.14 / versionCode 59
+Fix document viewer bottom controls with system navigation inset; add sharing of current side; EXIF-only camera orientation without forced 90 degree rotation.

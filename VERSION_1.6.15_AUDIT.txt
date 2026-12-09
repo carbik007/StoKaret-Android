@@ -1,0 +1,3 @@
+StoKaret 1.6.15 / versionCode 60
+Ovládání přední/zadní strany a sdílení přesunuto pod horní lištu prohlížeče dokladů, mimo systémovou navigační oblast.
+ZIP integrity checked; Gradle build not run.

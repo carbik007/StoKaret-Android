@@ -1,0 +1,7 @@
+StoKaret 1.6.28 / versionCode 73
+- Úvodní obrazovka: zachována původní matice karet, bez Dashboardu.
+- Osobní: při založení dokladu lze vybrat existující TAGy a přidat nové.
+- TAGy: samostatné přepínatelné čipy v editoru, samostatné filtrační čipy v přehledu.
+- Nastavení: zálohování a obnovení přímo v rozbalovacím akordeonu, bez samostatné obrazovky.
+- Modernizace: zaoblená tlačítka a ikony při výběru typu dokladu a editaci.
+- ZIP integrita ověřena, kompilace Android aplikace neproběhla.

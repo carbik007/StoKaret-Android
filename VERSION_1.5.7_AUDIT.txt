@@ -1,0 +1,11 @@
+StoKaret 1.5.7
+versionName: 1.5.7
+versionCode: 42
+
+Changes:
+- crop dialog: rotate photo by 90 degrees before confirming crop
+- empty card photo placeholder is clickable and opens the camera
+- home screen shows total number of stored cards below search
+- added Biedronka, Lindex, GrandOptical, JIP, adidas and Salomon presets with user-supplied logos
+- existing functions from 1.5.6 preserved
+- offline logo resources only

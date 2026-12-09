@@ -1,0 +1,3 @@
+StoKaret 1.6.19 / versionCode 64
+Fullscreen personal document viewer: force dialog window MATCH_PARENT in both orientations; disable platform window fitting, preserve safe insets and secure document access.
+Full Android Gradle compilation not available in this environment.

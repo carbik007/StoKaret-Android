@@ -1,0 +1,15 @@
+StoKaret 1.5.8
+versionName: 1.5.8
+versionCode: 43
+
+Změny:
+- Zpětná vazba: předmět e-mailu „StoKaret aplikace“.
+- Primární tlačítka mají explicitně bílé písmo, včetně Zpětné vazby a uložení zálohy.
+- Tlačítko výběru zálohy používá adaptivní onSurface barvu pro světlý/tmavý motiv.
+- Přidány jazyky Deutsch (DE), Français (FR), Español (ES) včetně hlavních UI překladů a dialogu ořezu.
+- Logo Salomon zvětšeno na úroveň velkých sportovních log.
+- Logo GrandOptical zvětšeno.
+- Karta JIP má bílé pozadí.
+- Zachovány všechny funkce 1.5.7.
+
+Build je nadále offline; projekt neobsahuje gradle-wrapper.jar, proto nelze v tomto prostředí provést úplný Gradle build.

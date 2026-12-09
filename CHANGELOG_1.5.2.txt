@@ -1,0 +1,6 @@
+StoKaret 1.5.2
+
+Přidáno 19 nových šablon:
+Burger King, Baťa, Cropp, House, Mohito, Auto Kelly, DEK, UNI HOBBY, 4camping, Rock Point, HUDY, Magistra, České dráhy, RegioJet, Rohlík, Košík, Costa Coffee, TS Bohemia, FlixBus.
+
+Nové šablony jsou zařazeny do existujících kategorií; nově se podle potřeby objeví také kategorie Auto a Cestování.

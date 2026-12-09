@@ -1,0 +1,12 @@
+StoKaret 1.5.5
+
+- versionName 1.5.5, versionCode 40
+- HUDY: odstraněn světlý okraj loga
+- Rock Point: zvětšené zobrazení loga
+- UNI HOBBY: sjednocená červená karty s logem (#CF1723)
+- Burger King: bílé pozadí karty
+- Detail karty: možnost upravit název karty
+- Fotografie karty: po pořízení se opraví EXIF orientace a případný portrét se otočí naležato
+- Ořez: pohyblivý obdélník s pevným poměrem stran, velikost lze měnit gestem nebo posuvníkem
+- offline build zachován, bez nových síťových závislostí
+- úplný Gradle build nebyl lokálně ověřen, protože projekt neobsahuje gradle-wrapper.jar

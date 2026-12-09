@@ -1,0 +1,10 @@
+StoKaret 1.5.3 – aktualizace log
+
+Použity přímo dodané obrazové soubory pro:
+Burger King, Baťa, Cropp, House, Mohito, Auto Kelly, DEK, 4camping, Rock Point, HUDY, České dráhy, RegioJet, Košík, Costa Coffee, TS Bohemia, FlixBus.
+
+UNI HOBBY: dodaný soubor „Uni Hobby.htm“ není obrázek loga, ale HTML stránka s upozorněním na přesměrování, proto nebyl použit jako grafický zdroj.
+Magistra a Rohlík: v této sadě nebyl dodán samostatný obrazový soubor loga, proto zůstává stávající textová náhrada.
+
+versionName: 1.5.3
+versionCode: 38

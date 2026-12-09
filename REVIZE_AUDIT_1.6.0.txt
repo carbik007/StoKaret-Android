@@ -1,0 +1,9 @@
+StoKaret 1.6.0
+
+- Detail karty: logo -> EAN/QR -> Upravit kartu -> Fotografie karty -> informace o jasu -> Smazat kartu.
+- Název a poznámka jsou schované pod položkou Upravit kartu.
+- Přidána samostatná fotografie karty s malým náhledem a otevřením celé fotografie po kliknutí.
+- Tato fotografie není použita jako náhled v hlavním přehledu karet.
+- Fotografie je zahrnuta do zálohy a sdíleného souboru StoKaret.
+- Smazání karty je poslední položkou detailu; ikona smazání byla odstraněna z horní lišty.
+- versionName 1.6.0, versionCode 45.

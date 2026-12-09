@@ -1,0 +1,10 @@
+StoKaret 1.5.4
+- FlixBus: white card background
+- Costa Coffee: larger logo
+- Košík: uniform purple card background
+- RegioJet: uniform yellow card background
+- BILLA: uniform yellow card background
+- HUDY and Rock Point: dark/black card backgrounds
+- Added supplied Rohlík, Magistra and UNI HOBBY logos
+- versionCode 39
+- offline resources only

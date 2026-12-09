@@ -1,0 +1,6 @@
+StoKaret 1.5.8
+- Předmět zpětné vazby: StoKaret aplikace
+- Lepší kontrast tlačítek v tmavém motivu
+- DE, FR a ES
+- Zvětšená loga Salomon a GrandOptical
+- Bílé pozadí JIP

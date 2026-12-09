@@ -1,0 +1,2 @@
+StoKaret 1.6.9 / versionCode 54
+Blue/white buttons in personal document dialog; capture front/back via camera with gallery alternative; encrypted vault preserved.

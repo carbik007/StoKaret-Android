@@ -1,0 +1,7 @@
+StoKaret 1.5.9
+
+- Sdílení karty dvěma způsoby: importovatelný soubor StoKaret a obrázek PNG.
+- Sdílený obrázek obsahuje logo firmy, EAN/QR kód, číslo karty a jméno vlastníka.
+- V Nastavení přidáno Jméno vlastníka karet.
+- StoKaret umí přijmout sdílený .stokaretcard obsah a nabídnout jeho import.
+- Zachována offline funkčnost.

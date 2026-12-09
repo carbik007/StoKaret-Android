@@ -1,0 +1,7 @@
+StoKaret 1.6.5
+versionCode: 50
+
+Změny:
+- iStore logo zvětšeno přibližně o 50 %.
+- innogy karta změněna na bílé pozadí.
+- Zachovány funkce verze 1.6.4.

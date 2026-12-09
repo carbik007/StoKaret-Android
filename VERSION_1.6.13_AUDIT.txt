@@ -1,0 +1,4 @@
+StoKaret 1.6.13 / versionCode 58
+Fullscreen crop editor for personal documents.
+Viewer buttons visible in a bottom dark control bar.
+Configuration changes handled without Activity recreation to preserve viewer state.

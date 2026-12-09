@@ -1,0 +1,5 @@
+StoKaret 1.5.6 audit
+versionName: 1.5.6
+versionCode: 41
+Changes: House logo replacement; UNI HOBBY logo enlarged; Rock Point +20%; RegioJet +20%; bauMax preset added.
+Offline logo resources only; no Gradle network logo download tasks introduced.

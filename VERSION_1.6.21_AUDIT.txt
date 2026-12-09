@@ -1,0 +1,1 @@
+Dialog landscape fix: remove physical metrics width, FLAG_LAYOUT_IN_SCREEN and top-left forced offsets; use MATCH_PARENT window size and Compose safeDrawing insets. Version 1.6.21 code 66. Build not verified.

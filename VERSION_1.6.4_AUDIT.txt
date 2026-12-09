@@ -1,0 +1,12 @@
+StoKaret 1.6.4
+versionCode: 49
+
+Změny:
+- nové karty a loga: Stoklasa, innogy, EUC Klinika, Leo Express, UGO, iStore, Sparkys
+- nahrazeno logo INTERSPORT
+- modernizace hlavní obrazovky, horních lišt, spodní navigace, vyhledávání a karet
+- zachována funkčnost 1.6.3
+
+Kontrola:
+- ZIP integrita bude ověřena po zabalení
+- plný Gradle build nelze v tomto prostředí provést bez gradle-wrapper.jar

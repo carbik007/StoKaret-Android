@@ -1,0 +1,7 @@
+StoKaret 1.6.7 / versionCode 52 - Java 25 Resource Snapshot Fix
+
+- Preserved application version 1.6.7 and versionCode 52.
+- Preserved Gradle/AGP configuration for Java 25.
+- app build intermediates are redirected to java.io.tmpdir/StoKaret_1.6.7_build/app.
+- Disabled Gradle VFS watching to avoid Dropbox/OneDrive file-lock/snapshot conflicts.
+- No application features removed.

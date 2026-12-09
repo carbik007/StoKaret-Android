@@ -1,0 +1,2 @@
+StoKaret 1.6.16 / versionCode 61
+Compact single-row viewer controls below system status bar; removed redundant side heading; zoomable image occupies remaining area without overlapping toolbar.
