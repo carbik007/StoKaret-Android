@@ -14,6 +14,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - uses: gradle/actions/dependency-submission@v4
+      - uses: gradle/actions/dependency-submission@v6
         with:
           gradle-version: '9.6.0'
