@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      camerax:
+        patterns:
+          - "androidx.camera:*"
   - package-ecosystem: github-actions
     directory: /
     schedule:

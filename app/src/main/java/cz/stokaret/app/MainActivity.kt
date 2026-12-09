@@ -57,6 +57,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.automirrored.filled.RotateRight
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material3.*
@@ -835,7 +838,7 @@ private fun ManualEntryScreen(
             OutlinedTextField(note, { note = it }, label = { Text(tr("Poznámka ke kartě")) }, placeholder = { Text("např. Firemní karta") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             OutlinedTextField(number, { number = it.trim() }, label = { Text(tr("Číslo karty")) }, modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii))
             ExposedDropdownMenuBox(expanded = formatMenu, onExpandedChange = { formatMenu = !formatMenu }) {
-                OutlinedTextField(value = format, onValueChange = {}, readOnly = true, label = { Text(tr("Typ čárového kódu")) }, trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(formatMenu) }, modifier = Modifier.menuAnchor().fillMaxWidth())
+                OutlinedTextField(value = format, onValueChange = {}, readOnly = true, label = { Text(tr("Typ čárového kódu")) }, trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(formatMenu) }, modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth())
                 ExposedDropdownMenu(expanded = formatMenu, onDismissRequest = { formatMenu = false }) {
                     formats.forEach { f -> DropdownMenuItem(text = { Text(f) }, onClick = { format = f; formatMenu = false }) }
                 }
@@ -954,7 +957,7 @@ private fun CardDetailScreen(card: LoyaltyCard, ownerName: String, maximizeBrigh
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(tr("Příjemce se StoKaret může kartu přímo importovat. Pro ostatní můžete vytvořit obrázek s logem, kódem a jménem vlastníka."))
                     OutlinedButton(onClick = { shareCardForStokaret(context, card, ownerName); showShare = false }, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Default.Send, null); Spacer(Modifier.width(8.dp)); Text(tr("Pro uživatele StoKaret"))
+                        Icon(Icons.AutoMirrored.Filled.Send, null); Spacer(Modifier.width(8.dp)); Text(tr("Pro uživatele StoKaret"))
                     }
                     Button(onClick = { shareCardAsImage(context, card, ownerName); showShare = false }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(contentColor = Color.White)) {
                         Icon(Icons.Default.Image, null); Spacer(Modifier.width(8.dp)); Text(tr("Sdílet jako obrázek"))
@@ -971,7 +974,7 @@ private fun CardDetailScreen(card: LoyaltyCard, ownerName: String, maximizeBrigh
         topBar = {
             TopAppBar(
                 title = { Text(card.storeName, fontWeight = FontWeight.Bold) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } },
                 actions = {
                     FilledTonalIconButton(onClick = { showShare = true }) { Icon(Icons.Default.Share, tr("Sdílet")) }
                     Spacer(Modifier.width(4.dp))
@@ -1583,7 +1586,7 @@ private fun SettingsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Image(painter = painterResource(R.drawable.ic_launcher), contentDescription = "StoKaret", modifier = Modifier.size(58.dp), contentScale = ContentScale.Fit)
                         Spacer(Modifier.width(14.dp))
-                        Column { Text("StoKaret 1.6.29", fontWeight = FontWeight.Bold, fontSize = 18.sp); Text("Offline správce věrnostních karet", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        Column { Text("StoKaret 1.6.30", fontWeight = FontWeight.Bold, fontSize = 18.sp); Text("Offline správce věrnostních karet", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                     Spacer(Modifier.height(14.dp))
                     Text("Ochrana osobních dokladů", fontWeight = FontWeight.Bold)
@@ -1653,7 +1656,7 @@ private fun SimplePurpleTopBar(title: String) {
 private fun PurpleTopBar(title: String, onBack: () -> Unit) {
     TopAppBar(
         title = { Text(title, fontWeight = FontWeight.Bold) },
-        navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null) } },
+        navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.background,
             titleContentColor = MaterialTheme.colorScheme.onBackground
@@ -1890,7 +1893,7 @@ private fun CardPhotoCropDialog(
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Default.RotateRight, contentDescription = null)
+                    Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
                     Text(tr("Otočit o 90°"))
                 }

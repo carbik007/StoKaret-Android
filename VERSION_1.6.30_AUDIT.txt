@@ -1,0 +1,8 @@
+StoKaret 1.6.30 / 75 – Security & Compatibility
+Base: 1.6.29 GitHub ready.
+compileSdk 36; minSdk 26 and targetSdk 35 unchanged. CameraX direct dependencies aligned to 1.7.0.
+Kotlin compilerOptions DSL; selected deprecated Compose APIs migrated.
+AGP legacy DSL flags retained pending verified migration. Gradle 9.6.0 and Kotlin 2.2.10 retained.
+CI installs SDK 36; checkout v7, setup-java v5, Gradle actions v6, CodeQL v4.
+Dependabot groups CameraX version updates; dependency submission retained and updated. No security alerts suppressed. dependency_not_found requires verification after new snapshot; not proven fixed.
+No signing changes, no feature changes. No local Android build available; validate on GitHub and device.

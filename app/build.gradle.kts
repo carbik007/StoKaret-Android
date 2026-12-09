@@ -8,7 +8,7 @@ plugins {
 // Keep generated build intermediates outside Dropbox/OneDrive synced project folders.
 // Gradle 9 + Java 25 can fail while snapshotting packaged resources when sync clients
 // lock or virtualize files under app/build. java.io.tmpdir is local and unsynchronised.
-layout.buildDirectory.set(file("${System.getProperty("java.io.tmpdir")}/StoKaret_1.6.19_build/app"))
+layout.buildDirectory.set(file("${System.getProperty("java.io.tmpdir")}/StoKaret_1.6.30_build/app"))
 
 android {
     namespace = "cz.stokaret.app"
@@ -18,8 +18,8 @@ android {
         applicationId = "cz.stokaret.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 74
-        versionName = "1.6.29"
+        versionCode = 75
+        versionName = "1.6.30"
     }
 
     buildFeatures {
@@ -31,13 +31,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
 
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 
@@ -60,10 +63,10 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
-    implementation("androidx.camera:camera-core:1.4.1")
-    implementation("androidx.camera:camera-camera2:1.4.1")
-    implementation("androidx.camera:camera-lifecycle:1.4.1")
-    implementation("androidx.camera:camera-view:1.4.1")
+    implementation("androidx.camera:camera-core:1.7.0")
+    implementation("androidx.camera:camera-camera2:1.7.0")
+    implementation("androidx.camera:camera-lifecycle:1.7.0")
+    implementation("androidx.camera:camera-view:1.7.0")
 
     implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("androidx.work:work-runtime-ktx:2.10.0")

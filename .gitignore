@@ -17,3 +17,8 @@ keystore.properties
 secrets.properties
 *.stokaret
 *.stokaretcard
+
+*.skpv
+*.skpv2
+*.stokaretvault
+*.stokaretbackup
