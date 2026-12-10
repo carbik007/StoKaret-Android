@@ -224,6 +224,7 @@ fun StokaretApp(incomingSharedCardJson: String? = null, onIncomingConsumed: () -
             )
         }
         MaterialTheme(colorScheme = scheme) {
+            AutomaticUpdatePrompt() 
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 when (val s = screen) {
                     AppScreen.Home -> HomeScreen(
@@ -1586,8 +1587,10 @@ private fun SettingsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Image(painter = painterResource(R.drawable.ic_launcher), contentDescription = "StoKaret", modifier = Modifier.size(58.dp), contentScale = ContentScale.Fit)
                         Spacer(Modifier.width(14.dp))
-                        Column { Text("StoKaret 1.6.33", fontWeight = FontWeight.Bold, fontSize = 18.sp); Text("Offline správce věrnostních karet", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        Column { Text("StoKaret 1.6.34", fontWeight = FontWeight.Bold, fontSize = 18.sp); Text("Offline správce věrnostních karet", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
+                    Spacer(Modifier.height(14.dp))
+                    ManualUpdateButton()
                     Spacer(Modifier.height(14.dp))
                     Text("Ochrana osobních dokladů", fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(6.dp))

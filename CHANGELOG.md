@@ -1,3 +1,9 @@
+## 1.6.34 – Auto Update
+
+- GitHub Releases check at startup and in About.
+- APK download via browser; Android verifies update signature.
+- Signed release workflow on version tags.
+
 ## 1.6.33 – Final Security Fix
 
 - Guava Android constraint 33.7.2-android; JRE build tools remain 33.7.2-jre.
