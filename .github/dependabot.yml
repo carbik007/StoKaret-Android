@@ -9,6 +9,13 @@ updates:
       kotlin-plugins:
         patterns:
           - "org.jetbrains.kotlin*"
+      bouncycastle:
+        patterns:
+          - "org.bouncycastle:*"
+      bouncycastle-security:
+        applies-to: security-updates
+        patterns:
+          - "org.bouncycastle:*"
       camerax:
         patterns:
           - "androidx.camera:*"

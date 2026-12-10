@@ -8,7 +8,7 @@ plugins {
 // Keep generated build intermediates outside Dropbox/OneDrive synced project folders.
 // Gradle 9 + Java 25 can fail while snapshotting packaged resources when sync clients
 // lock or virtualize files under app/build. java.io.tmpdir is local and unsynchronised.
-layout.buildDirectory.set(file("${System.getProperty("java.io.tmpdir")}/StoKaret_1.6.32_build/app"))
+layout.buildDirectory.set(file("${System.getProperty("java.io.tmpdir")}/StoKaret_1.6.33_build/app"))
 
 android {
     namespace = "cz.stokaret.app"
@@ -18,8 +18,8 @@ android {
         applicationId = "cz.stokaret.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 77
-        versionName = "1.6.32"
+        versionCode = 78
+        versionName = "1.6.33"
     }
 
     buildFeatures {
@@ -63,6 +63,12 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
+    // Android runtime variant; keep the JRE variant on the build-tool classpath.
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-android") {
+            because("CVE-2026-102554: patched Android variant")
+        }
+    }
     implementation("androidx.camera:camera-core:1.7.0")
     implementation("androidx.camera:camera-camera2:1.7.0")
     implementation("androidx.camera:camera-lifecycle:1.7.0")
@@ -75,15 +81,15 @@ dependencies {
 }
 
 // Report resolved build-tool versions and fail if a targeted dependency is
-// still below the configured security floor. No runtime dependencies added.
+// differs from the configured security version. Inspect Android runtime separately.
 tasks.register("verifyBuildSecurity") {
     group = "verification"
     description = "Inspect resolved Lint and buildscript dependencies"
     doLast {
         val floors = mapOf(
-            "org.bouncycastle:bcprov-jdk18on" to "1.85",
-            "org.bouncycastle:bcpkix-jdk18on" to "1.85",
-            "org.bouncycastle:bcutil-jdk18on" to "1.85",
+            "org.bouncycastle:bcprov-jdk18on" to "1.87",
+            "org.bouncycastle:bcpkix-jdk18on" to "1.87",
+            "org.bouncycastle:bcutil-jdk18on" to "1.87",
             "com.google.guava:guava" to "33.7.2-jre",
             "org.apache.commons:commons-lang3" to "3.18.0",
             "org.apache.httpcomponents:httpclient" to "4.5.14"
@@ -108,7 +114,19 @@ tasks.register("verifyBuildSecurity") {
             val unresolved = config.incoming.resolutionResult.allDependencies.filterIsInstance<org.gradle.api.artifacts.result.UnresolvedDependencyResult>()
             unresolved.forEach { mismatches.add("Unresolved: ${it.requested} in ${config.name}") }
         }
-        println("Not observed in inspected configurations: ${floors.keys - seen}")
+        println("Not observed in inspected build configurations: ${floors.keys - seen}")
+        listOf("debugRuntimeClasspath", "releaseRuntimeClasspath").forEach { configName ->
+            val config = project.configurations.getByName(configName)
+            val result = config.incoming.resolutionResult
+            val guava = result.allComponents.mapNotNull { it.moduleVersion }
+                .filter { it.group == "com.google.guava" && it.name == "guava" }
+            println("Security inspection: $configName Guava: $guava")
+            if (guava.isEmpty() || guava.any { it.version != "33.7.2-android" }) {
+                mismatches.add("Expected Guava 33.7.2-android in $configName; found $guava")
+            }
+            result.allDependencies.filterIsInstance<org.gradle.api.artifacts.result.UnresolvedDependencyResult>()
+                .forEach { mismatches.add("Unresolved: ${it.requested} in $configName") }
+        }
         check(mismatches.isEmpty()) { "Build security verification failed: ${mismatches.joinToString()}" }
     }
 }

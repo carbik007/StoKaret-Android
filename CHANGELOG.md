@@ -1,3 +1,10 @@
+## 1.6.33 – Final Security Fix
+
+- Guava Android constraint 33.7.2-android; JRE build tools remain 33.7.2-jre.
+- Bouncy Castle build dependencies aligned to 1.87.
+- CI checks debug and release runtime Guava resolution.
+- Dependabot groups Bouncy Castle updates.
+
 ## 1.6.32 – Dependency Security Fix
 - Early buildscript and Lint security resolution rules.
 - CI verification of selected dependency versions.

@@ -20,9 +20,9 @@ include(":app")
 // Apply before project evaluation, including AGP-created Lint configurations.
 // Keep these overrides out of application runtime configurations.
 val securityBuildVersions = listOf(
-    "org.bouncycastle:bcprov-jdk18on:1.85",
-    "org.bouncycastle:bcpkix-jdk18on:1.85",
-    "org.bouncycastle:bcutil-jdk18on:1.85",
+    "org.bouncycastle:bcprov-jdk18on:1.87",
+    "org.bouncycastle:bcpkix-jdk18on:1.87",
+    "org.bouncycastle:bcutil-jdk18on:1.87",
     "com.google.guava:guava:33.7.2-jre",
     "org.jdom:jdom2:2.0.6.1",
     "org.bitbucket.b_c:jose4j:0.9.6",
