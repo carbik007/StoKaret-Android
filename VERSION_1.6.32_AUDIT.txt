@@ -1,0 +1,7 @@
+StoKaret 1.6.32 / 77 – Dependency Security Fix
+Base: 1.6.31 archive. Existing AGP/Kotlin/SDK versions retained.
+Settings beforeProject applies existing build security pins to project buildscript and named Lint configurations.
+Android CI verifies exact selected versions in resolvable named Lint configurations and root/app buildscript classpaths; reports unobserved modules. Detached/internal configurations may not be covered. No alert suppression.
+No APK runtime dependencies changed. No functional source changes except About version.
+Build not executed: Gradle/Android SDK unavailable. Wrapper JAR absent in source archive; existing CI uses installed Gradle.
+Check Android CI, CodeQL, dependency submission and alert dependency paths after push. Exact pin compatibility and closure of alerts not verified.

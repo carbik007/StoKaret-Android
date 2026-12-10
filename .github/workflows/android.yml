@@ -25,4 +25,6 @@ jobs:
           gradle-version: '9.6.0'
       - name: Inspect build dependencies
         run: gradle --no-daemon buildEnvironment :app:buildEnvironment
+      - name: Verify resolved build security dependencies
+        run: gradle --no-daemon :app:verifyBuildSecurity
       - run: gradle --no-daemon :app:assembleDebug :app:lintDebug :app:testDebugUnitTest

@@ -1,3 +1,8 @@
+## 1.6.32 – Dependency Security Fix
+- Early buildscript and Lint security resolution rules.
+- CI verification of selected dependency versions.
+- No application functionality changes.
+
 ## 1.6.31 – Security Update (test candidate)
 
 - Kotlin and Compose plugin 2.4.20; build classpath security overrides.
