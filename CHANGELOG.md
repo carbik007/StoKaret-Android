@@ -1,3 +1,9 @@
+## 1.6.35 – Auto Update Test
+
+- Informace o GitHubu, automatických bezpečnostních kontrolách a aktualizacích v sekci O aplikaci.
+- Přímý odkaz na veřejný repozitář.
+- Testovací vydání pro ověření aktualizace z 1.6.34.
+
 ## 1.6.34 – Auto Update
 
 - GitHub Releases check at startup and in About.

@@ -8,7 +8,7 @@ plugins {
 // Keep generated build intermediates outside Dropbox/OneDrive synced project folders.
 // Gradle 9 + Java 25 can fail while snapshotting packaged resources when sync clients
 // lock or virtualize files under app/build. java.io.tmpdir is local and unsynchronised.
-layout.buildDirectory.set(file("${System.getProperty("java.io.tmpdir")}/StoKaret_1.6.34_build/app"))
+layout.buildDirectory.set(file("${System.getProperty("java.io.tmpdir")}/StoKaret_1.6.35_build/app"))
 
 android {
     namespace = "cz.stokaret.app"
@@ -18,8 +18,8 @@ android {
         applicationId = "cz.stokaret.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 79
-        versionName = "1.6.34"
+        versionCode = 80
+        versionName = "1.6.35"
     }
 
     buildFeatures {

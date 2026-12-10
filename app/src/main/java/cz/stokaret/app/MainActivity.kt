@@ -1587,9 +1587,26 @@ private fun SettingsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Image(painter = painterResource(R.drawable.ic_launcher), contentDescription = "StoKaret", modifier = Modifier.size(58.dp), contentScale = ContentScale.Fit)
                         Spacer(Modifier.width(14.dp))
-                        Column { Text("StoKaret 1.6.34", fontWeight = FontWeight.Bold, fontSize = 18.sp); Text("Offline správce věrnostních karet", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        Column { Text("StoKaret 1.6.35", fontWeight = FontWeight.Bold, fontSize = 18.sp); Text("Offline správce věrnostních karet", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                     Spacer(Modifier.height(14.dp))
+                    Text("Vývoj, zabezpečení a aktualizace", fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "Zdrojový kód aplikace je dostupný ve veřejném repozitáři GitHub. GitHub Actions automaticky ověřuje sestavení a testy aplikace, CodeQL analyzuje zdrojový kód a Dependabot sleduje známé zranitelnosti a nové verze použitých komponent. Tyto kontroly pomáhají udržovat aplikaci bezpečnou, nejsou však zárukou úplné bezpečnosti.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 20.sp
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "Při spuštění aplikace se automaticky kontroluje dostupnost nové verze v GitHub Releases. Aktualizaci lze zkontrolovat také ručně. Stažení podepsaného APK probíhá přes prohlížeč a instalaci potvrzuje uživatel. Android ověřuje podpis aktualizace. Karty ani osobní doklady se při kontrole aktualizací na GitHub neodesílají.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 20.sp
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(onClick = {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/carbik007/StoKaret-Android"))) }
+                    }, modifier = Modifier.fillMaxWidth()) { Text("Projekt na GitHubu") }
                     ManualUpdateButton()
                     Spacer(Modifier.height(14.dp))
                     Text("Ochrana osobních dokladů", fontWeight = FontWeight.Bold)
