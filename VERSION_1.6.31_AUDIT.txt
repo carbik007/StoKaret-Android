@@ -1,0 +1,6 @@
+StoKaret 1.6.31 / 76 — test candidate
+Base: 1.6.30 archive; restored SDK PATH and ScannerView opt-in from main.
+Kotlin and Compose plugin 2.4.20 (CVE-2026-53914).
+Build classpath overrides: BC 1.85 (CVE-2026-8763), Guava 33.7.2-jre, JDOM2 2.0.6.1, jose4j 0.9.6, Commons Lang 3.18.0, HttpClient 4.5.14.
+These are candidate overrides, not proof of resolved dependency graph; Gradle internal or settings plugin dependencies may not be affected. Inspect gradle buildEnvironment and :app:buildEnvironment, then Dependency graph and alerts. No alerts dismissed. Verify compatibility and all nine advisories before release.
+AGP DSL migration and built-in Kotlin deferred to isolate changes. No app feature changes. No local Gradle/SDK build available. Wrapper jar absent in base archive; CI uses installed Gradle. YAML parsed, ZIP integrity checked.

@@ -6,6 +6,9 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
+      kotlin-plugins:
+        patterns:
+          - "org.jetbrains.kotlin*"
       camerax:
         patterns:
           - "androidx.camera:*"

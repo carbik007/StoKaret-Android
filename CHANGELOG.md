@@ -1,3 +1,10 @@
+## 1.6.31 – Security Update (test candidate)
+
+- Kotlin and Compose plugin 2.4.20; build classpath security overrides.
+- Preserve SDK setup and CameraX opt-in fixes.
+- Group Kotlin updates in Dependabot.
+- Build and security verification pending.
+
 ## 1.6.18 – Landscape document viewer safe insets
 - Full-screen viewer respects safe drawing insets in landscape.
 - Toolbar remains fully visible including Close button.
