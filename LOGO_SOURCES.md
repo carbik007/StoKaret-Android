@@ -42,3 +42,5 @@ Cinema City — Cinema_City.svg
 
 ## Uživatelem dodaný originál
 XXXLutz — soubor z konverzace, vložen beze změny obsahu loga.
+
+- Smarty: https://www.smarty.cz/img/logo-CZ.jpg (logo poskytnuté odkazem uživatele).

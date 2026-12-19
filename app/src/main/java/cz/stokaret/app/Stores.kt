@@ -22,6 +22,7 @@ object Stores {
         StorePreset("drmax", "Dr. Max", "#FFFFFF", "Dr", "Lékárny", R.drawable.logo_drmax),
         StorePreset("benu", "BENU", "#FFFFFF", "B", "Lékárny", R.drawable.logo_benu),
         StorePreset("pilulka", "Pilulka", "#FFFFFF", "P", "Lékárny", R.drawable.logo_pilulka),
+        StorePreset("smarty", "Smarty", "#FFFFFF", "S", "Elektro", R.drawable.logo_smarty),
         StorePreset("alza", "Alza", "#FFFFFF", "A", "Elektro", R.drawable.logo_alza),
         StorePreset("datart", "DATART", "#092D69", "D", "Elektro", R.drawable.logo_datart),
         StorePreset("planeo", "PLANEO", "#FFFFFF", "P", "Elektro", R.drawable.logo_planeo),

@@ -1,3 +1,10 @@
+## 1.6.36 – Gallery barcode import
+
+- Ruční přidání karty: načtení EAN, QR a dalších podporovaných čárových kódů z galerie bez fotografování karty.
+- Automatické vyplnění čísla a formátu kódu; možnost výběru při více kódech na obrázku.
+- Nová šablona Smarty v kategorii Elektro.
+- Překlady nové funkce do všech podporovaných jazyků.
+
 ## 1.6.35 – Auto Update Test
 
 - Informace o GitHubu, automatických bezpečnostních kontrolách a aktualizacích v sekci O aplikaci.

@@ -97,6 +97,7 @@ import androidx.compose.ui.unit.sp
 import java.text.SimpleDateFormat
 import java.io.File
 import java.util.*
+import kotlinx.coroutines.CancellationException
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -738,6 +739,45 @@ private fun ManualEntryScreen(
     val logoPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) customLogoPath = saveCustomLogo(context, uri) ?: customLogoPath
     }
+    var galleryCodeUri by remember { mutableStateOf<Uri?>(null) }
+    var galleryCodeChoices by remember { mutableStateOf<List<GalleryCardCode>>(emptyList()) }
+    var galleryCodeMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var galleryCodeError by rememberSaveable { mutableStateOf(false) }
+    fun applyGalleryCode(code: GalleryCardCode) {
+        number = code.value
+        format = code.format
+        galleryCodeChoices = emptyList()
+        galleryCodeError = false
+        galleryCodeMessage = "Kód načten. Zkontrolujte číslo karty a typ kódu."
+    }
+    val codeGalleryPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) {
+            galleryCodeMessage = null
+            galleryCodeChoices = emptyList()
+            galleryCodeUri = uri
+        }
+    }
+    LaunchedEffect(galleryCodeUri) {
+        val uri = galleryCodeUri ?: return@LaunchedEffect
+        try {
+            val codes = readCardCodesFromImage(context, uri)
+            when (codes.size) {
+                0 -> {
+                    galleryCodeError = true
+                    galleryCodeMessage = "Na obrázku nebyl nalezen podporovaný čárový nebo QR kód."
+                }
+                1 -> applyGalleryCode(codes.first())
+                else -> galleryCodeChoices = codes
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            galleryCodeError = true
+            galleryCodeMessage = "Obrázek se nepodařilo přečíst."
+        } finally {
+            galleryCodeUri = null
+        }
+    }
     var frontPhotoPath by rememberSaveable { mutableStateOf("") }
     var backPhotoPath by rememberSaveable { mutableStateOf("") }
     var pendingFrontPath by rememberSaveable { mutableStateOf("") }
@@ -836,9 +876,25 @@ private fun ManualEntryScreen(
                     CardPhotoCapture(tr("Zadní strana"), backPhotoPath, Modifier.weight(1f), { requestCardPhoto("back") }, { if (backPhotoPath.isNotBlank()) File(backPhotoPath).delete(); backPhotoPath = "" })
                 }
             }
+            Button(
+                onClick = { codeGalleryPicker.launch("image/*") },
+                enabled = galleryCodeUri == null,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                if (galleryCodeUri != null) {
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                } else {
+                    Icon(Icons.Default.Image, contentDescription = null)
+                }
+                Spacer(Modifier.width(8.dp))
+                Text(tr(if (galleryCodeUri != null) "Načítám kód…" else "Načíst EAN / QR z galerie"))
+            }
+            galleryCodeMessage?.let { message ->
+                Text(tr(message), color = if (galleryCodeError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+            }
             OutlinedTextField(note, { note = it }, label = { Text(tr("Poznámka ke kartě")) }, placeholder = { Text("např. Firemní karta") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            OutlinedTextField(number, { number = it.trim() }, label = { Text(tr("Číslo karty")) }, modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii))
-            ExposedDropdownMenuBox(expanded = formatMenu, onExpandedChange = { formatMenu = !formatMenu }) {
+            OutlinedTextField(number, { number = it.trim() }, enabled = galleryCodeUri == null, label = { Text(tr("Číslo karty")) }, modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii))
+            ExposedDropdownMenuBox(expanded = formatMenu, onExpandedChange = { if (galleryCodeUri == null) formatMenu = !formatMenu }) {
                 OutlinedTextField(value = format, onValueChange = {}, readOnly = true, label = { Text(tr("Typ čárového kódu")) }, trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(formatMenu) }, modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth())
                 ExposedDropdownMenu(expanded = formatMenu, onDismissRequest = { formatMenu = false }) {
                     formats.forEach { f -> DropdownMenuItem(text = { Text(f) }, onClick = { format = f; formatMenu = false }) }
@@ -846,10 +902,34 @@ private fun ManualEntryScreen(
             }
             Button(
                 onClick = { onSave(number, format, customName, customColor, note, customLogoPath, frontPhotoPath, backPhotoPath) },
-                enabled = number.isNotBlank() && (store.id != "other" || customName.isNotBlank()),
+                enabled = galleryCodeUri == null && number.isNotBlank() && (store.id != "other" || customName.isNotBlank()),
                 modifier = Modifier.fillMaxWidth()
             ) { Text(tr("Uložit kartu")) }
         }
+    }
+
+    if (galleryCodeChoices.isNotEmpty()) {
+        AlertDialog(
+            onDismissRequest = { galleryCodeChoices = emptyList() },
+            title = { Text(tr("Vyberte kód z obrázku")) },
+            text = {
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(galleryCodeChoices) { code ->
+                        OutlinedButton(onClick = { applyGalleryCode(code) }, modifier = Modifier.fillMaxWidth()) {
+                            Column(Modifier.fillMaxWidth()) {
+                                Text(code.format, fontWeight = FontWeight.Bold)
+                                Text(code.value)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { galleryCodeChoices = emptyList() }) { Text(tr("Zrušit")) } }
+        )
     }
 
     if (cropPhotoPath.isNotBlank()) {
@@ -1587,7 +1667,7 @@ private fun SettingsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Image(painter = painterResource(R.drawable.ic_launcher), contentDescription = "StoKaret", modifier = Modifier.size(58.dp), contentScale = ContentScale.Fit)
                         Spacer(Modifier.width(14.dp))
-                        Column { Text("StoKaret 1.6.35", fontWeight = FontWeight.Bold, fontSize = 18.sp); Text("Offline správce věrnostních karet", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        Column { Text("StoKaret 1.6.36", fontWeight = FontWeight.Bold, fontSize = 18.sp); Text("Offline správce věrnostních karet", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                     Spacer(Modifier.height(14.dp))
                     Text("Vývoj, zabezpečení a aktualizace", fontWeight = FontWeight.Bold)

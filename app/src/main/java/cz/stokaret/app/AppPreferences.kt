@@ -59,6 +59,12 @@ class AppPreferences(context: Context) {
 
 object Tr {
     private val en = mapOf(
+        "Načíst EAN / QR z galerie" to "Read EAN / QR from gallery",
+        "Načítám kód…" to "Reading code…",
+        "Kód načten. Zkontrolujte číslo karty a typ kódu." to "Code read. Check the card number and code type.",
+        "Na obrázku nebyl nalezen podporovaný čárový nebo QR kód." to "No supported barcode or QR code was found in the image.",
+        "Obrázek se nepodařilo přečíst." to "Could not read the image.",
+        "Vyberte kód z obrázku" to "Select a code from the image",
         "Karty a zobrazení" to "Cards and display",
         "Motiv" to "Theme",
         "Zvýšit jas při zobrazení karty" to "Increase brightness when viewing a card",
@@ -96,6 +102,12 @@ object Tr {
         "Barva (#RRGGBB)" to "Color (#RRGGBB)", "Nahrát vlastní logo" to "Upload custom logo", "Změnit vlastní logo" to "Change custom logo", "Odebrat" to "Remove", "QR kód" to "QR code", "Čárový kód" to "Barcode", "Fotografie fyzické karty" to "Physical card photos", "Přední strana" to "Front side", "Zadní strana" to "Back side", "Vyfotit" to "Take photo", "Vyfotit znovu" to "Retake", "Fotografie karty" to "Card photos", "Podpořit přes PayPal" to "Support via PayPal", "Pokud je pro vás aplikace StoKaret užitečná a chcete ocenit čas věnovaný jejímu vývoji a dalšímu vylepšování, můžete autora dobrovolně podpořit prostřednictvím PayPal. Každá podpora pomáhá udržovat aplikaci a rozvíjet nové funkce. Děkuji." to "If StoKaret is useful to you and you would like to appreciate the time spent developing and improving it, you can voluntarily support the author via PayPal. Every contribution helps maintain the app and develop new features. Thank you."
     )
     private val sk = mapOf(
+        "Načíst EAN / QR z galerie" to "Načítať EAN / QR z galérie",
+        "Načítám kód…" to "Načítavam kód…",
+        "Kód načten. Zkontrolujte číslo karty a typ kódu." to "Kód načítaný. Skontrolujte číslo karty a typ kódu.",
+        "Na obrázku nebyl nalezen podporovaný čárový nebo QR kód." to "Na obrázku sa nenašiel podporovaný čiarový alebo QR kód.",
+        "Obrázek se nepodařilo přečíst." to "Obrázok sa nepodarilo prečítať.",
+        "Vyberte kód z obrázku" to "Vyberte kód z obrázka",
         "Karty a zobrazení" to "Karty a zobrazenie",
         "Motiv" to "Motív",
         "Zvýšit jas při zobrazení karty" to "Zvýšiť jas pri zobrazení karty",
@@ -133,6 +145,12 @@ object Tr {
         "Barva (#RRGGBB)" to "Farba (#RRGGBB)", "Nahrát vlastní logo" to "Nahrať vlastné logo", "Změnit vlastní logo" to "Zmeniť vlastné logo", "Odebrat" to "Odobrať", "QR kód" to "QR kód", "Čárový kód" to "Čiarový kód", "Fotografie fyzické karty" to "Fotografie fyzickej karty", "Přední strana" to "Predná strana", "Zadní strana" to "Zadná strana", "Vyfotit" to "Odfotiť", "Vyfotit znovu" to "Odfotiť znova", "Fotografie karty" to "Fotografie karty", "Podpořit přes PayPal" to "Podporiť cez PayPal", "Pokud je pro vás aplikace StoKaret užitečná a chcete ocenit čas věnovaný jejímu vývoji a dalšímu vylepšování, můžete autora dobrovolně podpořit prostřednictvím PayPal. Každá podpora pomáhá udržovat aplikaci a rozvíjet nové funkce. Děkuji." to "Ak je pre vás aplikácia StoKaret užitočná a chcete oceniť čas venovaný jej vývoju a ďalšiemu zlepšovaniu, môžete autora dobrovoľne podporiť cez PayPal. Každá podpora pomáha udržiavať aplikáciu a rozvíjať nové funkcie. Ďakujem."
     )
     private val pl = mapOf(
+        "Načíst EAN / QR z galerie" to "Odczytaj EAN / QR z galerii",
+        "Načítám kód…" to "Odczytywanie kodu…",
+        "Kód načten. Zkontrolujte číslo karty a typ kódu." to "Kod odczytany. Sprawdź numer karty i typ kodu.",
+        "Na obrázku nebyl nalezen podporovaný čárový nebo QR kód." to "Nie znaleziono obsługiwanego kodu kreskowego ani QR na obrazie.",
+        "Obrázek se nepodařilo přečíst." to "Nie udało się odczytać obrazu.",
+        "Vyberte kód z obrázku" to "Wybierz kod z obrazu",
         "Karty a zobrazení" to "Karty i wyświetlanie",
         "Motiv" to "Motyw",
         "Zvýšit jas při zobrazení karty" to "Zwiększ jasność podczas wyświetlania karty",
@@ -170,6 +188,12 @@ object Tr {
         "Barva (#RRGGBB)" to "Kolor (#RRGGBB)", "Nahrát vlastní logo" to "Wgraj własne logo", "Změnit vlastní logo" to "Zmień własne logo", "Odebrat" to "Usuń", "QR kód" to "Kod QR", "Čárový kód" to "Kod kreskowy", "Fotografie fyzické karty" to "Zdjęcia fizycznej karty", "Přední strana" to "Przód", "Zadní strana" to "Tył", "Vyfotit" to "Zrób zdjęcie", "Vyfotit znovu" to "Zrób ponownie", "Fotografie karty" to "Zdjęcia karty", "Podpořit přes PayPal" to "Wesprzyj przez PayPal", "Pokud je pro vás aplikace StoKaret užitečná a chcete ocenit čas věnovaný jejímu vývoji a dalšímu vylepšování, můžete autora dobrovolně podpořit prostřednictvím PayPal. Každá podpora pomáhá udržovat aplikaci a rozvíjet nové funkce. Děkuji." to "Jeśli aplikacja StoKaret jest dla Ciebie przydatna i chcesz docenić czas poświęcony na jej rozwój i ulepszanie, możesz dobrowolnie wesprzeć autora przez PayPal. Każde wsparcie pomaga utrzymywać aplikację i rozwijać nowe funkcje. Dziękuję."
     )
     private val de = mapOf(
+        "Načíst EAN / QR z galerie" to "EAN / QR aus Galerie lesen",
+        "Načítám kód…" to "Code wird gelesen…",
+        "Kód načten. Zkontrolujte číslo karty a typ kódu." to "Code gelesen. Prüfen Sie Kartennummer und Codetyp.",
+        "Na obrázku nebyl nalezen podporovaný čárový nebo QR kód." to "Kein unterstützter Strich- oder QR-Code im Bild gefunden.",
+        "Obrázek se nepodařilo přečíst." to "Das Bild konnte nicht gelesen werden.",
+        "Vyberte kód z obrázku" to "Code aus dem Bild auswählen",
         "Vzhled" to "Darstellung", "Podle systému" to "Systemstandard", "Světlý" to "Hell", "Tmavý" to "Dunkel",
         "Vyberte světlý, tmavý nebo systémový vzhled." to "Wählen Sie helles, dunkles oder systemabhängiges Design.",
         "Barva aplikace" to "App-Farbe", "Fialová" to "Violett", "Modrá" to "Blau", "Zelená" to "Grün", "Červená" to "Rot", "Oranžová" to "Orange", "Tyrkysová" to "Türkis",
@@ -193,6 +217,12 @@ object Tr {
         "Máte nápad, co by aplikace StoKaret měla umět? Chybí vám některá funkce nebo chcete přidat další obchod či věrnostní kartu mezi připravené šablony? Kontaktujte nás. Vaše náměty pomohou aplikaci dále vylepšovat a rozšiřovat." to "Haben Sie eine Idee für StoKaret? Fehlt eine Funktion oder möchten Sie ein weiteres Geschäft bzw. eine Kundenkarte als Vorlage hinzufügen? Kontaktieren Sie uns. Ihr Feedback hilft uns, die App weiterzuentwickeln."
     )
     private val fr = mapOf(
+        "Načíst EAN / QR z galerie" to "Lire EAN / QR depuis la galerie",
+        "Načítám kód…" to "Lecture du code…",
+        "Kód načten. Zkontrolujte číslo karty a typ kódu." to "Code lu. Vérifiez le numéro de carte et le type de code.",
+        "Na obrázku nebyl nalezen podporovaný čárový nebo QR kód." to "Aucun code-barres ou QR compatible trouvé dans l’image.",
+        "Obrázek se nepodařilo přečíst." to "Impossible de lire l’image.",
+        "Vyberte kód z obrázku" to "Choisissez un code dans l’image",
         "Vzhled" to "Apparence", "Podle systému" to "Selon le système", "Světlý" to "Clair", "Tmavý" to "Sombre",
         "Vyberte světlý, tmavý nebo systémový vzhled." to "Choisissez le thème clair, sombre ou celui du système.", "Barva aplikace" to "Couleur de l’application",
         "Fialová" to "Violet", "Modrá" to "Bleu", "Zelená" to "Vert", "Červená" to "Rouge", "Oranžová" to "Orange", "Tyrkysová" to "Turquoise",
@@ -215,6 +245,12 @@ object Tr {
         "Máte nápad, co by aplikace StoKaret měla umět? Chybí vám některá funkce nebo chcete přidat další obchod či věrnostní kartu mezi připravené šablony? Kontaktujte nás. Vaše náměty pomohou aplikaci dále vylepšovat a rozšiřovat." to "Vous avez une idée pour StoKaret ? Une fonction manque ou vous souhaitez ajouter un magasin ou une carte de fidélité aux modèles ? Contactez-nous. Vos suggestions nous aident à améliorer l’application."
     )
     private val es = mapOf(
+        "Načíst EAN / QR z galerie" to "Leer EAN / QR de la galería",
+        "Načítám kód…" to "Leyendo código…",
+        "Kód načten. Zkontrolujte číslo karty a typ kódu." to "Código leído. Comprueba el número de tarjeta y el tipo de código.",
+        "Na obrázku nebyl nalezen podporovaný čárový nebo QR kód." to "No se encontró ningún código de barras o QR compatible en la imagen.",
+        "Obrázek se nepodařilo přečíst." to "No se pudo leer la imagen.",
+        "Vyberte kód z obrázku" to "Selecciona un código de la imagen",
         "Vzhled" to "Apariencia", "Podle systému" to "Según el sistema", "Světlý" to "Claro", "Tmavý" to "Oscuro",
         "Vyberte světlý, tmavý nebo systémový vzhled." to "Elige el tema claro, oscuro o el del sistema.", "Barva aplikace" to "Color de la aplicación",
         "Fialová" to "Morado", "Modrá" to "Azul", "Zelená" to "Verde", "Červená" to "Rojo", "Oranžová" to "Naranja", "Tyrkysová" to "Turquesa",

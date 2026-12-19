@@ -3,6 +3,7 @@
 package cz.stokaret.app
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -32,6 +33,11 @@ import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -55,6 +61,43 @@ private fun formatName(format: Int): String = when (format) {
     Barcode.FORMAT_ITF -> "ITF"
     Barcode.FORMAT_QR_CODE -> "QR_CODE"
     else -> "CODE_128"
+}
+
+internal data class GalleryCardCode(val value: String, val format: String)
+
+/** Read an image locally, without camera permission or network access. */
+internal suspend fun readCardCodesFromImage(context: Context, uri: Uri): List<GalleryCardCode> {
+    val image = withContext(Dispatchers.IO) { InputImage.fromFilePath(context, uri) }
+    return suspendCancellableCoroutine { continuation ->
+        val scanner = BarcodeScanning.getClient(
+            BarcodeScannerOptions.Builder()
+                .setBarcodeFormats(supportedFormats.first(), *supportedFormats.drop(1).toIntArray())
+                .build()
+        )
+        try {
+            scanner.process(image).addOnCompleteListener { task ->
+                try {
+                    if (continuation.isActive) {
+                        if (task.isSuccessful) {
+                            val codes = task.result.orEmpty().mapNotNull { barcode ->
+                                barcode.rawValue?.takeIf { it.isNotBlank() }?.let {
+                                    GalleryCardCode(it, formatName(barcode.format))
+                                }
+                            }.distinct()
+                            continuation.resume(codes)
+                        } else {
+                            continuation.resumeWithException(task.exception ?: IllegalStateException("Barcode scan failed"))
+                        }
+                    }
+                } finally {
+                    scanner.close()
+                }
+            }
+        } catch (e: Exception) {
+            scanner.close()
+            if (continuation.isActive) continuation.resumeWithException(e)
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
