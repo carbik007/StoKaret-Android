@@ -2,10 +2,20 @@ name: Signed Android Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.6.36)'
+        required: true
+        type: string
 permissions:
   contents: read
+concurrency:
+  group: signed-release
+  cancel-in-progress: false
 jobs:
   release:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -23,10 +33,23 @@ jobs:
           gradle-version: '9.6.0'
       - name: Validate version and build
         shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            version="$REQUESTED_VERSION"
+          else
+            [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            version="${GITHUB_REF_NAME#v}"
+          fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           grep -Fq "versionName = \"$version\"" app/build.gradle.kts
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            existing_tag=$(git ls-remote --tags origin "refs/tags/v$version")
+            [[ -z "$existing_tag" ]] || { echo "Tag v$version already exists"; exit 1; }
+          fi
+          echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
           gradle --no-daemon :app:verifyBuildSecurity :app:lintDebug :app:testDebugUnitTest :app:assembleRelease
       - name: Sign APK
         shell: bash
@@ -42,7 +65,7 @@ jobs:
           keyfile=$(mktemp)
           trap 'rm -f "$keyfile"' EXIT
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keyfile"
-          version="${GITHUB_REF_NAME#v}"
+          version="$RELEASE_VERSION"
           tools=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
           test -x "$tools"
           input="/tmp/StoKaret_${version}_build/app/outputs/apk/release/app-release-unsigned.apk"
@@ -54,5 +77,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" "StoKaret-$version.apk" --verify-tag --title "StoKaret $version" --generate-notes
+          set -euo pipefail
+          version="$RELEASE_VERSION"
+          tag="v$version"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            # Create the tag only when the signed APK is ready. Refuse existing tags.
+            existing_tag=$(git ls-remote --tags origin "refs/tags/$tag")
+            [[ -z "$existing_tag" ]] || { echo "Tag $tag already exists"; exit 1; }
+            gh release create "$tag" "StoKaret-$version.apk" --target "$GITHUB_SHA" --title "StoKaret $version" --generate-notes
+          else
+            gh release create "$tag" "StoKaret-$version.apk" --verify-tag --title "StoKaret $version" --generate-notes
+          fi
